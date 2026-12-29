@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jacob Jung | Python Backend Engineer in Dublin</title>
-<meta name="description" content="Jacob Jung builds Python backends and data pipelines for financial data, and LLM applications. Based in Dublin, Ireland.">
-<meta property="og:title" content="Jacob Jung | Python Backend Engineer in Dublin">
-<meta property="og:description" content="Python backends and data pipelines for financial data, and LLM applications.">
+<title>Jacob Jung | Software Engineer in Dublin</title>
+<meta name="description" content="Jacob Jung is a software engineer in Dublin building Python backend services for financial data, and LLM-powered automation.">
+<meta property="og:title" content="Jacob Jung | Software Engineer in Dublin">
+<meta property="og:description" content="Python backend services for financial data, and LLM-powered automation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://q1-in-dublin.github.io/jacob-gyuwon-GithubPage/">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -344,6 +344,11 @@
     gap:18px;
   }
   .project-grid.two{grid-template-columns:repeat(2, 1fr);}
+  .card.wide{grid-column:1 / -1;}
+  .card.wide > .desc{max-width:65ch;}
+  .card.wide ul{columns:2; column-gap:40px;}
+  .card.wide li{break-inside:avoid;}
+  .sub-head{font-size:1.2rem; font-weight:600; margin:34px 0 16px;}
   .card{
     position:relative;
     background:var(--surface);
@@ -508,6 +513,7 @@
     .stats-grid{grid-template-columns:1fr;}
     .role{grid-template-columns:1fr;}
     .project-grid, .project-grid.two{grid-template-columns:1fr;}
+    .card.wide ul{columns:1;}
     .modules-grid{grid-template-columns:1fr;}
     .path{flex-direction:column; gap:18px; border-top:none; padding-top:0;}
     .path-step{padding-left:18px; border-left:2px solid var(--line);}
@@ -538,9 +544,9 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow">Python Backend · LLM Applications · Dublin</div>
-        <h1>I build <em>Python backends</em> for financial data.</h1>
-        <p class="lede">I'm Jacob, a Python developer in Dublin. By day I build and run the pipelines behind investment data. In the evenings I build backend services and LLM applications, and ship small apps I think should exist.</p>
+        <div class="eyebrow">Python Backend · LLM Automation · Dublin</div>
+        <h1>Software engineer building <em>Python backends</em> for financial data.</h1>
+        <p class="lede">I'm Jacob. At work I build backend services and LLM-powered automation for investment data. In the evenings I work on my own backend projects, with a focus on REST APIs, data validation and reliability.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/Q1-in-Dublin" target="_blank" rel="noopener">View GitHub →</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/jacobgyuwonjung/" target="_blank" rel="noopener">LinkedIn</a>
@@ -580,7 +586,7 @@
         </div>
         <div class="stat">
           <div class="stat-num">500K+</div>
-          <div class="stat-label">records per batch run</div>
+          <div class="stat-label">records per day</div>
           <div class="stat-sub">Utmost · in production</div>
         </div>
       </div>
@@ -600,7 +606,7 @@
         </div>
       </div>
       <div class="role">
-        <div class="role-when">Jul 2025 – Sep 2025<br>Dublin, Ireland</div>
+        <div class="role-when">Aug 2025 – Sep 2025<br>Dublin, Ireland</div>
         <div>
           <h3>AI Integration Engineer</h3>
           <div class="role-org">MyVirtualCollegeCoach · freelance</div>
@@ -629,38 +635,47 @@
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Technical projects</div>
-        <h2>Backend services and data pipelines</h2>
+        <h2>Backend services I've built</h2>
         <p>Personal projects, run locally on synthetic data. The numbers are ones I measured.</p>
       </div>
       <div class="project-grid two">
-        <div class="card">
-          <div class="pill-row"><span class="pill">FastAPI</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill live">In progress</span></div>
+        <div class="card wide">
+          <div class="pill-row"><span class="pill">FastAPI</span><span class="pill">PostgreSQL</span><span class="pill">Redis / RQ</span><span class="pill">Docker</span><span class="pill live">In progress</span></div>
           <h3>Custody Report Service</h3>
-          <p class="desc">Loads holdings files from custodian banks, skips bad rows and tells the client which ones and why.</p>
+          <p class="desc">Loads holdings files from custodian banks and serves them over a REST API. Uploads return 202 and run in the background; bad rows are skipped, and the client is told which ones and why.</p>
           <ul>
-            <li><strong>Survives a crashed worker or a lost queue:</strong> jobs live in PostgreSQL with leases and retries, and signed webhooks go out through a transactional outbox.</li>
+            <li><strong>Authentication:</strong> scoped API keys, stored only as hashes.</li>
+            <li><strong>Background jobs:</strong> Redis/RQ workers, with job state, retries and dead letters kept in PostgreSQL.</li>
+            <li><strong>Fencing:</strong> a worker that loses its lease can't overwrite the new owner's result.</li>
+            <li><strong>Recovery:</strong> a sweeper re-queues jobs after a worker crash or a lost queue entry.</li>
+            <li><strong>Idempotency:</strong> retrying an upload with the same key replays the first response.</li>
+            <li><strong>Webhooks:</strong> HMAC-signed and sent through a transactional outbox, with retries.</li>
+            <li><strong>Caching and rate limits:</strong> Redis page cache and a token bucket per API key.</li>
             <li><strong>44.3 to 8.4 ms</strong> median uncached page read on about 100,000 rows, from matching the sort order to the primary key.</li>
-            <li><strong>171 tests.</strong> Claude tutored me and supplied partly finished code that I completed, tested and debugged. LLM extraction from PDFs is in progress.</li>
           </ul>
+          <p class="desc"><strong>171 tests</strong> run in CI. Claude tutored me and supplied partly finished code that I completed, tested and debugged. LLM extraction from PDFs is in progress.</p>
           <a class="card-link" href="https://github.com/Q1-in-Dublin/custody-report-service" target="_blank" rel="noopener">View the repo →</a>
         </div>
-        <div class="card">
+        <div class="card wide">
           <div class="pill-row"><span class="pill">FastAPI</span><span class="pill">LangGraph</span><span class="pill">pgvector</span></div>
           <h3>Async RAG Orchestration Backend</h3>
           <p class="desc">A Slack bot backend that answers the webhook straight away and leaves the slow LLM call to a Redis Streams worker. I found that my own semantic search was running on fake embeddings, traced the failure to three causes, and checked the fix with eight retrieval tests. <strong>200 concurrent requests</strong> were accepted and saved with none lost. Built with heavy use of Claude Code.</p>
           <a class="card-link" href="https://github.com/Q1-in-Dublin/event-driven-async-rag-ai-orchestration-backend" target="_blank" rel="noopener">View the repo →</a>
+        </div>
+      </div>
+      <h3 class="sub-head">Earlier projects</h3>
+      <div class="project-grid two">
+        <div class="card">
+          <div class="pill-row"><span class="pill">Java 21</span><span class="pill">Spring Boot</span><span class="pill">Flyway</span></div>
+          <h3>Incident Management API</h3>
+          <p class="desc">A REST API to create and list operational incidents and update their status, with <strong>explicit status-transition rules</strong>, consistent error responses, database migrations and automated tests.</p>
+          <a class="card-link" href="https://github.com/Q1-in-Dublin/Incident_Management" target="_blank" rel="noopener">View the repo →</a>
         </div>
         <div class="card">
           <div class="pill-row"><span class="pill">Airflow</span><span class="pill">dbt</span><span class="pill">PostgreSQL</span></div>
           <h3>Financial Data Platform</h3>
           <p class="desc">Airflow loads synthetic transactions and dbt transforms and tests them. With duplicate loads in the raw table, dbt reduced <strong>10.5M rows to 4.9M unique transactions</strong>, and all seven staging and fact model tests passed. CI checks that the dbt models compile on each pull request.</p>
           <a class="card-link" href="https://github.com/Q1-in-Dublin/financial-data-platform-dbt" target="_blank" rel="noopener">View the repo →</a>
-        </div>
-        <div class="card">
-          <div class="pill-row"><span class="pill">Java 21</span><span class="pill">Spring Boot</span><span class="pill">Flyway</span></div>
-          <h3>Incident Management API</h3>
-          <p class="desc">A REST API to create and list operational incidents and update their status, with <strong>explicit status-transition rules</strong>, consistent error responses, database migrations and automated tests.</p>
-          <a class="card-link" href="https://github.com/Q1-in-Dublin/Incident_Management" target="_blank" rel="noopener">View the repo →</a>
         </div>
       </div>
     </div>
@@ -676,41 +691,48 @@
       </div>
       <div class="stack-groups">
         <div class="stack-group">
-          <div class="stack-label">At work</div>
+          <div class="stack-label">At Utmost</div>
           <div class="tool-pills">
             <span class="tool-pill">Python</span>
             <span class="tool-pill">SQL (T-SQL)</span>
             <span class="tool-pill">SQL Server</span>
-            <span class="tool-pill">pandas</span>
             <span class="tool-pill">Flask</span>
-            <span class="tool-pill">PostgreSQL</span>
-            <span class="tool-pill">Gemini API</span>
+            <span class="tool-pill">pandas</span>
           </div>
         </div>
         <div class="stack-group">
-          <div class="stack-label">In my projects</div>
+          <div class="stack-label">Personal projects</div>
           <div class="tool-pills">
             <span class="tool-pill">FastAPI</span>
+            <span class="tool-pill">PostgreSQL</span>
             <span class="tool-pill">SQLAlchemy</span>
-            <span class="tool-pill">Redis</span>
+            <span class="tool-pill">Redis / RQ</span>
             <span class="tool-pill">Docker</span>
             <span class="tool-pill">pytest</span>
             <span class="tool-pill">GitHub Actions</span>
             <span class="tool-pill">LangGraph</span>
             <span class="tool-pill">pgvector</span>
-            <span class="tool-pill">Apache Airflow</span>
-            <span class="tool-pill">dbt</span>
             <span class="tool-pill">Java</span>
             <span class="tool-pill">Spring Boot</span>
+            <span class="tool-pill">Apache Airflow</span>
+            <span class="tool-pill">dbt</span>
           </div>
         </div>
         <div class="stack-group">
-          <div class="stack-label">Certified, basic hands-on</div>
+          <div class="stack-label">Freelance</div>
           <div class="tool-pills">
-            <span class="tool-pill">AWS EC2</span>
-            <span class="tool-pill">AWS S3</span>
-            <span class="tool-pill">AWS Lambda</span>
-            <span class="tool-pill">AWS Glue</span>
+            <span class="tool-pill">Gemini API</span>
+            <span class="tool-pill">Next.js</span>
+            <span class="tool-pill">Supabase</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-label">AWS: certified, basic hands-on</div>
+          <div class="tool-pills">
+            <span class="tool-pill">EC2</span>
+            <span class="tool-pill">S3</span>
+            <span class="tool-pill">Lambda</span>
+            <span class="tool-pill">Glue</span>
           </div>
         </div>
       </div>
